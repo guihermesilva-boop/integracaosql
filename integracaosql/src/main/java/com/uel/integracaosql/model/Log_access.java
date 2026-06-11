@@ -2,7 +2,9 @@ package com.uel.integracaosql.model;
 
 import java.time.LocalDateTime;
 
-public class Log_access{
+@SuppressWarnings("unused")
+
+ public class Log_access{
 
     private int id_log_access;
 
