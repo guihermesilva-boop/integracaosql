@@ -74,9 +74,11 @@ public class DatasetsDAO{ // Cria a classe DataSetsDAO
         try(Connection conn = dataSource.getConnection(); // cria uma conexão com o dataSource
                                                             // create a connection with dataSource
 
-            PreparedStatement novo = conn.prepareStatement(sql)){// Avisa ao SQL que um comando terá que ser executado no banco de dados
+            PreparedStatement comando = conn.prepareStatement(sql)){// Avisa ao SQL que um comando terá que ser executado no banco de dados
 
-            ResultSet result = novo.executeQuery();
+            ResultSet result = comando.executeQuery(); // Gera uma planilha temporária que armazena os dados desejados para exibição
+                                                       //
+
 
             while(result.next()){ // enquanto existir uma proxima linha
                                   // while exist a next line
@@ -121,7 +123,6 @@ public class DatasetsDAO{ // Cria a classe DataSetsDAO
 
                     dataset.setId_datasets(resultado.getInt("id_datasets"));
                     dataset.setDescription(resultado.getString("description"));
-                    dataset.setDate_hour(resultado.getObject("date_hour"));
                     dataset.setSource(resultado.getString("source"));
                     dataset.setId_creator(resultado.getInt("id_creator"));
                     return dataset;

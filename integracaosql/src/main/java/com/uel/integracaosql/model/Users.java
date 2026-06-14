@@ -3,6 +3,7 @@ package  com.uel.integracaosql.model;
 @SuppressWarnings("unused") // silencia  o aviso da IDE de métodos que não estão sendo aplicados. É puramente estético.
 
 // Todos os atributos são privados por questão de segurança
+// All atributes are privates for safety
 
 public class Users {
 

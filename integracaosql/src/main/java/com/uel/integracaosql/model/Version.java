@@ -14,7 +14,7 @@ public class Version {
 
     private int id_base_version;
 
-    private LocalDateTime creation_version;
+    private LocalDateTime creation_date;
 
     private String archive_path;
 
@@ -68,11 +68,11 @@ public class Version {
         return changes;
     }
 
-    public LocalDateTime getCreation_version(){
-        return creation_version;
+    public LocalDateTime getCreation_date(){
+        return creation_date;
     }
 
-    public void setCreation_version(LocalDateTime creation_version){
-        this.creation_version = creation_version;
+    public void setCreation_date(LocalDateTime creation_date){
+        this.creation_date = creation_date;
     }
 }

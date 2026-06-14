@@ -35,7 +35,7 @@ public class UserDAO { // Nome do arquivo
         try (Connection conn = dataSource.getConnection(); //  Cria uma conexão com o dataSource
                                                               // Create a connection with dataSource
 
-             PreparedStatement novo = conn.prepareStatement(sql)) { // O PreparedStatement serve para informar ao postgresql que um texto irá entrar como
+             PreparedStatement comando = conn.prepareStatement(sql)) { // O PreparedStatement serve para informar ao postgresql que um texto irá entrar como
                                                                        // comando; e então cria-se um objeto chamado novo que recebe o objeto conexao
                                                                        // criado pelo método Connection. Esse conexão tem a função prepareStatement que recebe
                                                                        // o texto que será usado.
@@ -45,7 +45,7 @@ public class UserDAO { // Nome do arquivo
                                                                         // created by method Connection. This connection have the function prepareStatement
                                                                         // that receive the text that will be used.
 
-            novo.setString(1, users.getName());// o objeto novo criado que possui as propriedades de colocar algo no banco de dados
+            comando.setString(1, users.getName());// o objeto novo criado que possui as propriedades de colocar algo no banco de dados
                                                                 // recebe na primeira posição o nome e substitui a primeira ? por esse nome.
 
                                                                // The new created object that got the properties of put something in the database
@@ -53,10 +53,10 @@ public class UserDAO { // Nome do arquivo
                                                                // situation happens with the methods below
 
 
-            novo.setString(2, users.getPassword());
-            novo.setString(3, users.getEmail());
+            comando.setString(2, users.getPassword());
+            comando.setString(3, users.getEmail());
 
-            novo.executeUpdate(); // Executa o método
+            comando.executeUpdate(); // Executa o método
                                   // Executing the method
 
         } catch (SQLException mensagem) { // Atribui à variável mensagem o erro que será causado caso o algoritmo entre no catch
